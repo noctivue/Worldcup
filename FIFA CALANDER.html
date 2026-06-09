@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA World Cup Calendar 2026</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <meta name="theme-color" content="#000000">
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22World%20Cup%20Nepali%20Calendar%22,%22short_name%22:%22WC%20Nepali%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23000000%22,%22theme_color%22:%22%23000000%22}">
+
+    <style>
+        :root {
+            --bg-main: #000000;
+            --bg-card: #0b0f17;
+            --border-glow: #1e293b;
+            --text-gold: #d4af37;
+            --text-silver: #e2e8f0;
+            --text-dark: #64748b;
+            --neon-blue: #38bdf8;
+            --font-display: 'Cinzel', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, sans-serif;
+            --live-red: #ef4444;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--text-silver);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            background: linear-gradient(180deg, #070a12 0%, #000000 100%);
+            padding: 20px 15px 15px 15px;
+            text-align: center;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 600px;
+            margin: 0 auto 15px auto;
+            position: relative;
+        }
+
+        /* Stream Link Buttons Layout Styling */
+        .stream-btn {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            color: var(--text-silver);
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stream-btn:hover {
+            border-color: var(--live-red);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+            color: #ffffff;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            background-color: var(--live-red);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 1; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.9); opacity: 0; }
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            margin: 0;
+            font-size: 1.4rem;
+            letter-spacing: 1.5px;
+            background: linear-gradient(135deg, #fff 30%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            flex-grow: 1;
+            padding: 0 10px;
+        }
+
+        .subtitle {
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            display: block;
+            margin-top: -5px;
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        input, select {
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background-color: #070a12;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-family: var(--font-sans);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--text-gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        .match-card {
+            background-color: var(--bg-card);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border: 1px solid #1e293b;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .match-card:hover {
+            transform: translateY(-2px);
+            border-color: #334155;
+        }
+
+        .match-card.group { border-left: 4px solid var(--neon-blue); }
+        .match-card.r32 { border-left: 4px solid #a855f7; }
+        .match-card.r16 { border-left: 4px solid #ec4899; }
+        .match-card.quarter { border-left: 4px solid #f97316; }
+        .match-card.semi { border-left: 4px solid #eab308; }
+        .match-card.final { border-left: 4px solid #34d399; }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 8px;
+        }
+
+        .stage-badge {
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .nepali-date {
+            color: var(--text-gold);
+            font-weight: 600;
+        }
+
+        .teams-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 14px 0;
+        }
+
+        .team { 
+            width: 42%; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+        }
+        .team.left { text-align: right; }
+        .team.right { text-align: left; }
+        
+        .vs { 
+            color: var(--text-dark); 
+            font-size: 0.75rem; 
+            font-weight: 700;
+            background: #1e293b;
+            padding: 3px 8px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        .time-badge {
+            text-align: center;
+            background-color: #020617;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--neon-blue);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            border: 1px solid #0f172a;
+            margin-top: 12px;
+        }
+
+        /* Mobile specific header optimization */
+        @media (max-width: 480px) {
+            h1 { font-size: 1.1rem; letter-spacing: 0.5px; }
+            .stream-btn { padding: 6px 8px; font-size: 0.65rem; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-top-row">
+            <a href="https://sportsfeed24.org/" target="_blank" class="stream-btn">
+                <span class="pulse-dot"></span> Source 1
+            </a>
+            
+            <h1>Fifa world cup Calendar</h1>
+            
+            <a href="https://streamed.pk/" target="_blank" class="stream-btn">
+                <span class="pulse-dot"></span> Source 2
+            </a>
+        </div>
+        <span class="subtitle">Master Local Schedule 2026</span>
+        <div class="controls">
+            <input type="text" id="search" placeholder="🔍 Search country, group, or date..." oninput="filterMatches()">
+            <select id="stageFilter" onchange="filterMatches()">
+                <option value="all">All 104 Matches (सबै खेलहरू)</option>
+                <option value="group">Group Stage Only (समूह चरण)</option>
+                <option value="r32">Round of 32 (३२ औं चरण)</option>
+                <option value="r16">Round of 16 (१६ औं चरण)</option>
+                <option value="quarter">Quarter-Finals (क्वार्टरफाइनल)</option>
+                <option value="semi">Semi-Finals (सेमिफाइनल)</option>
+                <option value="final">Finals (फाइनल चरण)</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="container" id="matchList"></div>
+
+    <script>
+        const matches = [
+            // --- MATCHDAY 1 ---
+            { id: 1, stage: "group", grp: "Group A", nepDate: "जेठ २९ गते", time: "12:45 AM", t1: "Mexico 🇲🇽", t2: "South Africa 🇿🇦" },
+            { id: 2, stage: "group", grp: "Group A", nepDate: "जेठ २९ गते", time: "07:45 AM", t1: "South Korea 🇰🇷", t2: "Czech Republic 🇨🇿" },
+            { id: 3, stage: "group", grp: "Group B", nepDate: "जेठ ३० गते", time: "12:45 AM", t1: "Canada 🇨🇦", t2: "Bosnia & Herzegovina 🇧🇦" },
+            { id: 4, stage: "group", grp: "Group D", nepDate: "जेठ ३० गते", time: "06:45 AM", t1: "United States 🇺🇸", t2: "Paraguay 🇵🇾" },
+            { id: 5, stage: "group", grp: "Group B", nepDate: "जेठ ३१ गते", time: "12:45 AM", t1: "Qatar 🇶🇦", t2: "Switzerland 🇨🇭" },
+            { id: 6, stage: "group", grp: "Group C", nepDate: "जेठ ३१ गते", time: "03:45 AM", t1: "Brazil 🇧🇷", t2: "Morocco 🇲🇦" },
+            { id: 7, stage: "group", grp: "Group C", nepDate: "जेठ ३१ गते", time: "06:45 AM", t1: "Haiti 🇭🇹", t2: "Scotland 🏴%" },
+            { id: 8, stage: "group", grp: "Group D", nepDate: "जेठ ३१ गते", time: "09:45 AM", t1: "Australia 🇦🇺", t2: "Türkiye 🇹🇷" },
+            { id: 9, stage: "group", grp: "Group E", nepDate: "जेठ ३१ गते", time: "10:45 PM", t1: "Germany 🇩🇪", t2: "Curaçao 🇨🇼" },
+            { id: 10, stage: "group", grp: "Group F", nepDate: "असार १ गते", time: "01:45 AM", t1: "Netherlands 🇳🇱", t2: "Japan 🇯🇵" },
+            { id: 11, stage: "group", grp: "Group E", nepDate: "असार १ गते", time: "04:45 AM", t1: "Ivory Coast 🇨🇮", t2: "Ecuador 🇪🇨" },
+            { id: 12, stage: "group", grp: "Group F", nepDate: "असार १ गते", time: "07:45 AM", t1: "Sweden 🇸🇪", t2: "Tunisia 🇹🇳" },
+            { id: 13, stage: "group", grp: "Group H", nepDate: "असार १ गते", time: "09:45 PM", t1: "Spain 🇪🇸", t2: "Cape Verde 🇨🇻" },
+            { id: 14, stage: "group", grp: "Group G", nepDate: "असार २ गते", time: "00:45 AM", t1: "Belgium 🇧🇪", t2: "Egypt 🇪🇬" },
+            { id: 15, stage: "group", grp: "Group H", nepDate: "असार २ गते", time: "03:45 AM", t1: "Saudi Arabia 🇸🇦", t2: "Uruguay 🇺🇾" },
+            { id: 16, stage: "group", grp: "Group G", nepDate: "असार २ गते", time: "06:45 AM", t1: "Iran 🇮🇷", t2: "New Zealand 🇳🇿" },
+            { id: 17, stage: "group", grp: "Group I", nepDate: "असार ३ गते", time: "00:45 AM", t1: "France 🇫🇷", t2: "Senegal 🇸🇳" },
+            { id: 18, stage: "group", grp: "Group I", nepDate: "असार ३ गते", time: "03:45 AM", t1: "Iraq 🇮🇶", t2: "Norway 🇳🇴" },
+            { id: 19, stage: "group", grp: "Group J", nepDate: "असार ३ गते", time: "06:45 AM", t1: "Argentina 🇦🇷", t2: "Algeria 🇩🇿" },
+            { id: 20, stage: "group", grp: "Group J", nepDate: "असार ३ गते", time: "09:45 AM", t1: "Austria 🇦🇹", t2: "Jordan 🇯🇴" },
+            { id: 21, stage: "group", grp: "Group K", nepDate: "असार ३ गते", time: "10:45 PM", t1: "Portugal 🇵🇹", t2: "DR Congo 🇨🇩" },
+            { id: 22, stage: "group", grp: "Group L", nepDate: "असार ४ गते", time: "01:45 AM", t1: "England 🏴󠁧󠁢󠁥󠁮󠁧󠁿", t2: "Croatia 🇭🇷" },
+            { id: 23, stage: "group", grp: "Group L", nepDate: "असार ४ गते", time: "04:45 AM", t1: "Ghana 🇬🇭", t2: "Panama 🇵🇦" },
+            { id: 24, stage: "group", grp: "Group K", nepDate: "असार ४ गते", time: "07:45 AM", t1: "Uzbekistan 🇺🇿", t2: "Colombia 🇨🇴" },
+
+            // --- MATCHDAY 2 ---
+            { id: 25, stage: "group", grp: "Group A", nepDate: "असार ४ गते", time: "09:45 PM", t1: "Czech Republic 🇨🇿", t2: "South Africa 🇿🇦" },
+            { id: 26, stage: "group", grp: "Group B", nepDate: "असार ५ गते", time: "00:45 AM", t1: "Switzerland 🇨🇭", t2: "Bosnia & Herz. 🇧🇦" },
+            { id: 27, stage: "group", grp: "Group B", nepDate: "असार ५ गते", time: "03:45 AM", t1: "Canada 🇨🇦", t2: "Qatar 🇶🇦" },
+            { id: 28, stage: "group", grp: "Group A", nepDate: "असार ५ गते", time: "06:45 AM", t1: "Mexico 🇲🇽", t2: "South Korea 🇰🇷" },
+            { id: 29, stage: "group", grp: "Group C", nepDate: "असार ५ गते", time: "10:45 PM", t1: "Brazil 🇧🇷", t2: "Haiti 🇭🇹" },
+            { id: 30, stage: "group", grp: "Group C", nepDate: "असार ६ गते", time: "01:45 AM", t1: "Scotland 🏴%", t2: "Morocco 🇲🇦" },
+            { id: 31, stage: "group", grp: "Group D", nepDate: "असार ६ गते", time: "04:45 AM", t1: "Türkiye 🇹🇷", t2: "Paraguay 🇵🇾" },
+            { id: 32, stage: "group", grp: "Group D", nepDate: "असार ६ गते", time: "07:45 AM", t1: "United States 🇺🇸", t2: "Australia 🇦🇺" },
+            { id: 33, stage: "group", grp: "Group E", nepDate: "असार ६ गते", time: "09:45 PM", t1: "Germany 🇩🇪", t2: "Ivory Coast 🇨🇮" },
+            { id: 34, stage: "group", grp: "Group E", nepDate: "असार ७ गते", time: "00:45 AM", t1: "Ecuador 🇪🇨", t2: "Curaçao 🇨🇼" },
+            { id: 35, stage: "group", grp: "Group F", nepDate: "असार ७ गते", time: "03:45 AM", t1: "Netherlands 🇳🇱", t2: "Sweden 🇸🇪" },
+            { id: 36, stage: "group", grp: "Group F", nepDate: "असार ७ गते", time: "09:45 AM", t1: "Tunisia 🇹🇳", t2: "Japan 🇯🇵" },
+            { id: 37, stage: "group", grp: "Group H", nepDate: "असार ७ गते", time: "09:45 PM", t1: "Uruguay 🇺🇾", t2: "Cape Verde 🇨🇻" },
+            { id: 38, stage: "group", grp: "Group H", nepDate: "असार ८ गते", time: "00:45 AM", t1: "Spain 🇪🇸", t2: "Saudi Arabia 🇸🇦" },
+            { id: 39, stage: "group", grp: "Group G", nepDate: "असार ८ गते", time: "03:45 AM", t1: "Belgium 🇧🇪", t2: "Iran 🇮🇷" },
+            { id: 40, stage: "group", grp: "Group G", nepDate: "असार ८ गते", time: "06:45 AM", t1: "New Zealand 🇳🇿", t2: "Egypt 🇪🇬" },
+            { id: 41, stage: "group", grp: "Group I", nepDate: "असार ८ गते", time: "10:45 PM", t1: "Norway 🇳🇴", t2: "Senegal 🇸🇳" },
+            { id: 42, stage: "group", grp: "Group I", nepDate: "असार ९ गते", time: "02:45 AM", t1: "France 🇫🇷", t2: "Iraq 🇮🇶" },
+            { id: 43, stage: "group", grp: "Group J", nepDate: "असार ९ गते", time: "05:45 AM", t1: "Argentina 🇦🇷", t2: "Austria 🇦🇹" },
+            { id: 44, stage: "group", grp: "Group J", nepDate: "असार ९ गते", time: "08:45 AM", t1: "Jordan 🇯🇴", t2: "Algeria 🇩🇿" },
+            { id: 45, stage: "group", grp: "Group L", nepDate: "असार ९ गते", time: "10:45 PM", t1: "England 🏴󠁧󠁢󠁥󠁮󠁧󠁿", t2: "Ghana 🇬🇭" },
+            { id: 46, stage: "group", grp: "Group L", nepDate: "असार १० गते", time: "01:45 AM", t1: "Panama 🇵🇦", t2: "Croatia 🇭🇷" },
+            { id: 47, stage: "group", grp: "Group K", nepDate: "असार १० गते", time: "04:45 AM", t1: "Portugal 🇵🇹", t2: "Uzbekistan 🇺🇿" },
+            { id: 48, stage: "group", grp: "Group K", nepDate: "असार १० गते", time: "07:45 AM", t1: "Colombia 🇨🇴", t2: "DR Congo 🇨🇩" },
+
+            // --- MATCHDAY 3 ---
+            { id: 49, stage: "group", grp: "Group A", nepDate: "असार ११ गते", time: "01:45 AM", t1: "Mexico 🇲🇽", t2: "Czech Republic 🇨🇿" },
+            { id: 50, stage: "group", grp: "Group A", nepDate: "असार ११ गते", time: "01:45 AM", t1: "South Korea 🇰🇷", t2: "South Africa 🇿🇦" },
+            { id: 51, stage: "group", grp: "Group B", nepDate: "असार ११ गते", time: "06:45 AM", t1: "Switzerland 🇨🇭", t2: "Canada 🇨🇦" },
+            { id: 52, stage: "group", grp: "Group B", nepDate: "असार ११ गते", time: "06:45 AM", t1: "Bosnia & Herz. 🇧🇦", t2: "Qatar 🇶🇦" },
+            { id: 53, stage: "group", grp: "Group C", nepDate: "असार १२ गते", time: "01:45 AM", t1: "Scotland 🏴%", t2: "Brazil 🇧🇷" },
+            { id: 54, stage: "group", grp: "Group C", nepDate: "असार १२ गते", time: "01:45 AM", t1: "Morocco 🇲🇦", t2: "Haiti 🇭🇹" },
+            { id: 55, stage: "group", grp: "Group D", nepDate: "असार १२ गते", time: "07:45 AM", t1: "Türkiye 🇹🇷", t2: "United States 🇺🇸" },
+            { id: 56, stage: "group", grp: "Group D", nepDate: "असार १२ गते", time: "07:45 AM", t1: "Paraguay 🇵🇾", t2: "Australia 🇦🇺" },
+            { id: 57, stage: "group", grp: "Group E", nepDate: "असार १२ गते", time: "11:45 PM", t1: "Ecuador 🇪🇨", t2: "Germany 🇩🇪" },
+            { id: 58, stage: "group", grp: "Group E", nepDate: "असार १२ गते", time: "11:45 PM", t1: "Curaçao 🇨🇼", t2: "Ivory Coast 🇨🇮" },
+            { id: 59, stage: "group", grp: "Group F", nepDate: "असार १३ गते", time: "04:45 AM", t1: "Tunisia 🇹🇳", t2: "Netherlands 🇳🇱" },
+            { id: 60, stage: "group", grp: "Group F", nepDate: "असार १३ गते", time: "04:45 AM", t1: "Japan 🇯🇵", t2: "Sweden 🇸🇪" },
+            { id: 61, stage: "group", grp: "Group G", nepDate: "असार १३ गते", time: "08:45 AM", t1: "New Zealand 🇳🇿", t2: "Belgium 🇧🇪" },
+            { id: 62, stage: "group", grp: "Group G", nepDate: "असार १३ गते", time: "08:45 AM", t1: "Egypt 🇪🇬", t2: "Iran 🇮🇷" },
+            { id: 63, stage: "group", grp: "Group H", nepDate: "असार १३ गते", time: "11:45 PM", t1: "Cape Verde 🇨🇻", t2: "Saudi Arabia 🇸🇦" },
+            { id: 64, stage: "group", grp: "Group H", nepDate: "असार १३ गते", time: "11:45 PM", t1: "Uruguay 🇺🇾", t2: "Spain 🇪🇸" },
+            { id: 65, stage: "group", grp: "Group I", nepDate: "असार १४ गते", time: "02:45 AM", t1: "Norway 🇳🇴", t2: "France 🇫🇷" },
+            { id: 66, stage: "group", grp: "Group I", nepDate: "असार १४ गते", time: "02:45 AM", t1: "Senegal 🇸🇳", t2: "Iraq 🇮🇶" },
+            { id: 67, stage: "group", grp: "Group J", nepDate: "असार १४ गते", time: "07:45 AM", t1: "Algeria 🇩🇿", t2: "Austria 🇦🇹" },
+            { id: 68, stage: "group", grp: "Group J", nepDate: "असार १४ गते", time: "07:45 AM", t1: "Jordan 🇯🇴", t2: "Argentina 🇦🇷" },
+            { id: 69, stage: "group", grp: "Group L", nepDate: "असार १४ गते", time: "11:45 PM", t1: "Panama 🇵🇦", t2: "England 🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
+            { id: 70, stage: "group", grp: "Group L", nepDate: "असार १४ गते", time: "11:45 PM", t1: "Croatia 🇭🇷", t2: "Ghana 🇬🇭" },
+            { id: 71, stage: "group", grp: "Group K", nepDate: "असार १५ गते", time: "05:15 AM", t1: "Colombia 🇨🇴", t2: "Portugal 🇵🇹" },
+            { id: 72, stage: "group", grp: "Group K", nepDate: "असार १५ गते", time: "05:15 AM", t1: "DR Congo 🇨🇩", t2: "Uzbekistan 🇺🇿" },
+
+            // --- ROUND OF 32 ---
+            { id: 73, stage: "r32", grp: "Round of 32", nepDate: "असार १५ गते", time: "11:45 PM", t1: "Runner-up Group A", t2: "Runner-up Group B" },
+            { id: 74, stage: "r32", grp: "Round of 32", nepDate: "असार १६ गते", time: "03:45 AM", t1: "Winner Group E", t2: "3rd Group A/B/C/D/F" },
+            { id: 75, stage: "r32", grp: "Round of 32", nepDate: "असार १६ गते", time: "07:45 AM", t1: "Winner Group F", t2: "Runner-up Group C" },
+            { id: 76, stage: "r32", grp: "Round of 32", nepDate: "असार १६ गते", time: "10:45 PM", t1: "Winner Group C", t2: "Runner-up Group F" },
+            { id: 77, stage: "r32", grp: "Round of 32", nepDate: "असार १७ गते", time: "02:45 AM", t1: "Winner Group I", t2: "3rd Group C/D/F/G/H" },
+            { id: 78, stage: "r32", grp: "Round of 32", nepDate: "असार १७ गते", time: "06:45 AM", t1: "Runner-up Group E", t2: "Runner-up Group I" },
+            { id: 79, stage: "r32", grp: "Round of 32", nepDate: "असार १७ गते", time: "10:45 PM", t1: "Winner Group A", t2: "3rd Group C/E/F/H/I" },
+            { id: 80, stage: "r32", grp: "Round of 32", nepDate: "असार १८ गते", time: "01:45 AM", t1: "Winner Group L", t2: "3rd Group E/H/I/J/K" },
+            { id: 81, stage: "r32", grp: "Round of 32", nepDate: "असार १८ गते", time: "05:45 AM", t1: "Winner Group D", t2: "3rd Group B/E/F/I/J" },
+            { id: 82, stage: "r32", grp: "Round of 32", nepDate: "असार १८ गते", time: "09:45 AM", t1: "Winner Group G", t2: "3rd Group A/E/H/I/J" },
+            { id: 83, stage: "r32", grp: "Round of 32", nepDate: "असार १८ गते", time: "10:45 PM", t1: "Winner Group B", t2: "Runner-up Group E" },
+            { id: 84, stage: "r32", grp: "Round of 32", nepDate: "असार १९ गते", time: "02:45 AM", t1: "Winner Group H", t2: "Runner-up Group J" },
+            { id: 85, stage: "r32", grp: "Round of 32", nepDate: "असार १९ गते", time: "06:45 AM", t1: "Runner-up Group D", t2: "Runner-up Group G" },
+            { id: 86, stage: "r32", grp: "Round of 32", nepDate: "असार १९ गते", time: "11:45 PM", t1: "Winner Group J", t2: "Runner-up Group H" },
+            { id: 87, stage: "r32", grp: "Round of 32", nepDate: "असार २० गते", time: "03:45 AM", t1: "Winner Group K", t2: "3rd Group D/E/I/J/L" },
+            { id: 88, stage: "r32", grp: "Round of 32", nepDate: "असार २० गते", time: "07:45 AM", t1: "Runner-up Group K", t2: "Runner-up Group L" },
+
+            // --- ROUND OF 16 ---
+            { id: 89, stage: "r16", grp: "Round of 16", nepDate: "असार २१ गते", time: "03:45 AM", t1: "Winner Match 74", t2: "Winner Match 77" },
+            { id: 90, stage: "r16", grp: "Round of 16", nepDate: "असार २१ गते", time: "07:45 AM", t1: "Winner Match 73", t2: "Winner Match 75" },
+            { id: 91, stage: "r16", grp: "Round of 16", nepDate: "असार २२ गते", time: "03:45 AM", t1: "Winner Match 76", t2: "Winner Match 78" },
+            { id: 92, stage: "r16", grp: "Round of 16", nepDate: "असार २२ गते", time: "07:45 AM", t1: "Winner Match 79", t2: "Winner Match 80" },
+            { id: 93, stage: "r16", grp: "Round of 16", nepDate: "असार २३ गते", time: "03:45 AM", t1: "Winner Match 83", t2: "Winner Match 84" },
+            { id: 94, stage: "r16", grp: "Round of 16", nepDate: "असार २३ गते", time: "07:45 AM", t1: "Winner Match 81", t2: "Winner Match 82" },
+            { id: 95, stage: "r16", grp: "Round of 16", nepDate: "असार २४ गते", time: "03:45 AM", t1: "Winner Match 85", t2: "Winner Match 86" },
+            { id: 96, stage: "r16", grp: "Round of 16", nepDate: "असार २४ गते", time: "07:45 AM", t1: "Winner Match 87", t2: "Winner Match 88" },
+
+            // --- QUARTER-FINALS ---
+            { id: 97, stage: "quarter", grp: "Quarter-Final", nepDate: "असार २६ गते", time: "01:15 AM", t1: "Winner Match 89", t2: "Winner Match 90" },
+            { id: 98, stage: "quarter", grp: "Quarter-Final", nepDate: "असार २७ गते", time: "01:15 AM", t1: "Winner Match 91", t2: "Winner Match 92" },
+            { id: 99, stage: "quarter", grp: "Quarter-Final", nepDate: "असार २७ गते", time: "03:45 AM", t1: "Winner Match 93", t2: "Winner Match 94" },
+            { id: 100, stage: "quarter", grp: "Quarter-Final", nepDate: "असार २८ गते", time: "03:45 AM", t1: "Winner Match 95", t2: "Winner Match 96" },
+
+            // --- SEMI-FINALS ---
+            { id: 101, stage: "semi", grp: "Semi-Final 1", nepDate: "असार ३१ गते", time: "05:45 AM", t1: "Winner Match 97", t2: "Winner Match 98" },
+            { id: 102, stage: "semi", grp: "Semi-Final 2", nepDate: "साउन १ गते", time: "05:45 AM", t1: "Winner Match 99", t2: "Winner Match 100" },
+
+            // --- FINALS ---
+            { id: 103, stage: "final", grp: "3rd Place Play-off", nepDate: "साउन ४ गते", time: "01:45 AM", t1: "Loser Match 101", t2: "Loser Match 102" },
+            { id: 104, stage: "final", grp: "Grand Final 🏆", nepDate: "साउन ५ गते", time: "00:45 AM", t1: "Winner Match 101", t2: "Winner Match 102" }
+        ];
+
+        function renderMatches(matchesToRender) {
+            const container = document.getElementById('matchList');
+            container.innerHTML = '';
+            
+            if(matchesToRender.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:var(--text-dark); margin-top:40px; font-size:0.95rem;">No scheduled matches fit your active structural filters.</p>`;
+                return;
+            }
+
+            matchesToRender.forEach(match => {
+                const card = document.createElement('div');
+                card.className = `match-card ${match.stage}`;
+                card.innerHTML = `
+                    <div class="match-header">
+                        <span class="stage-badge">Match #${match.id} • ${match.grp}</span>
+                        <span class="nepali-date">${match.nepDate}</span>
+                    </div>
+                    <div class="teams-container">
+                        <div class="team left">${match.t1}</div>
+                        <div class="vs">VS</div>
+                        <div class="team right">${match.t2}</div>
+                    </div>
+                    <div class="time-badge">⏰ ${match.time} NPT</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterMatches() {
+            const query = document.getElementById('search').value.toLowerCase();
+            const stage = document.getElementById('stageFilter').value;
+
+            const filtered = matches.filter(match => {
+                const matchesSearch = match.t1.toLowerCase().includes(query) || match.t2.toLowerCase().includes(query) || match.grp.toLowerCase().includes(query) || match.nepDate.toLowerCase().includes(query);
+                const matchesStage = stage === 'all' || match.stage === stage;
+                return matchesSearch && matchesStage;
+            });
+
+            renderMatches(filtered);
+        }
+
+        renderMatches(matches);
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('data:text/javascript,self.addEventListener("fetch",()=>({}))');
+            });
+        }
+    </script>
+</body>
+</html>
